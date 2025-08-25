@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Race Mecânica - Dashboard 2.4</title>
+    <title>Race Mecânica - Dashboard 2.8</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +141,19 @@
             25% { transform: translateX(-5px) rotate(-2deg); }
             75% { transform: translateX(5px) rotate(2deg); }
         }
+        .credits {
+            transition: color 0.3s ease;
+        }
+        .credits:hover {
+            color: var(--toxic-green);
+        }
+        
+        /* Aula Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -161,12 +174,13 @@
             </div>
             <ul class="flex-grow">
                 <li><a href="#" class="nav-link block text-lg font-bold p-4 rounded-lg mb-2 transition-all duration-300 hover:bg-green-500/20 active" data-page="home">Início</a></li>
+                <li><a href="#" class="nav-link block text-lg font-bold p-4 rounded-lg mb-2 transition-all duration-300 hover:bg-green-500/20" data-page="aulas">Aulas</a></li>
                 <li><a href="#" class="nav-link block text-lg font-bold p-4 rounded-lg mb-2 transition-all duration-300 hover:bg-green-500/20" data-page="remap">Remap</a></li>
                 <li><a href="#" class="nav-link block text-lg font-bold p-4 rounded-lg mb-2 transition-all duration-300 hover:bg-green-500/20" data-page="tabela">Tabela</a></li>
                 <li><a href="#" class="nav-link block text-lg font-bold p-4 rounded-lg mb-2 transition-all duration-300 hover:bg-green-500/20" data-page="calculator">Calculadora</a></li>
             </ul>
-            <div class="text-center text-xs text-gray-600 p-4">
-                <p>dashboard desenvolvido com muito amor e café por Vitor Lazerri &lt;3</p>
+            <div class="text-center text-xs text-gray-600 p-4 credits">
+                <p>desenvolvido com 💚 e ☕ por Vitor Lazerri</p>
             </div>
         </nav>
 
@@ -208,11 +222,70 @@
                     </div>
                 </div>
             </div>
+            
+            <!-- Página Aulas -->
+            <div id="aulas" class="page hidden">
+                <h1 class="text-4xl font-bold mb-8 toxic-text reveal">Central de Treinamento</h1>
+                <div class="space-y-6 max-w-4xl mx-auto">
+                    <!-- Aula 1: Remap -->
+                    <div class="premium-card rounded-2xl reveal">
+                        <div class="accordion-header p-6 cursor-pointer flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">Aula 1: A Arte do Remap</h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                        </div>
+                        <div class="accordion-content px-6">
+                            <div class="pb-6 text-gray-300 space-y-3">
+                                <p>O Remap é o serviço mais completo de performance. Ele inclui a ativação do <strong class="toxic-text">Turbo</strong>, a instalação de <strong class="toxic-text">Pops & Bangs</strong> (estouros no escapamento) e o ajuste da <strong class="toxic-text">Wastegate</strong> (válvula de alívio).</p>
+                                <p>O segredo é o equilíbrio. Use o nosso Simulador de Remap para entender como cada ajuste afeta o carro. Lembre-se:</p>
+                                <ul class="list-disc list-inside pl-4 space-y-2">
+                                    <li><strong class="text-white">Potência (Torque/Aceleração):</strong> Define sua velocidade. Pode maximizar, mas só se o carro tiver bom controle.</li>
+                                    <li><strong class="text-white">Controle (Ângulo/Aderência):</strong> Define sua dirigibilidade. Ajustes pequenos aqui fazem grande diferença. Exagerar no ângulo ou na aderência pode tornar o carro incontrolável.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Aula 2: Avaliação -->
+                    <div class="premium-card rounded-2xl reveal">
+                        <div class="accordion-header p-6 cursor-pointer flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">Aula 2: Avaliação de Veículos</h2>
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                        </div>
+                        <div class="accordion-content px-6">
+                             <div class="pb-6 text-gray-300 space-y-3">
+                                <p>Avaliar um veículo é entender a necessidade do cliente. Faça as perguntas certas:</p>
+                                <ul class="list-disc list-inside pl-4 space-y-2">
+                                    <li>"Você sente o carro lento na arrancada ou na velocidade final?" - <strong class="text-white">Sugestão: Motor, Turbo, Transmissão.</strong></li>
+                                    <li>"O carro está instável nas curvas?" - <strong class="text-white">Sugestão: Suspensão, Aderência.</strong></li>
+                                    <li>"Ele demora para frear?" - <strong class="text-white">Sugestão: Freios.</strong></li>
+                                </ul>
+                                <p class="pt-2"><strong class="text-yellow-400">Ponto de Atenção:</strong> A <strong class="text-white">Blindagem</strong> adiciona muito peso ao veículo. Um carro blindado SEMPRE precisará de melhorias no motor e freios para compensar e manter um bom desempenho.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Aula 3: Conduta -->
+                    <div class="premium-card rounded-2xl reveal">
+                        <div class="accordion-header p-6 cursor-pointer flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">Aula 3: Código de Conduta</h2>
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                        </div>
+                        <div class="accordion-content px-6">
+                             <div class="pb-6 text-gray-300 space-y-3">
+                                <p>Somos a elite. Nosso comportamento reflete a qualidade do nosso serviço. Regras são inegociáveis:</p>
+                                <ul class="list-disc list-inside pl-4 space-y-2">
+                                    <li><strong class="text-white">Atendimento ao Cliente:</strong> Seja sempre cordial, paciente e educativo. Explique os serviços. Um cliente satisfeito sempre volta.</li>
+                                    <li><strong class="text-white">Ambiente de Trabalho:</strong> Sem "zaralho" ou brincadeiras que possam danificar veículos ou atrapalhar o trabalho. Foco e profissionalismo.</li>
+                                    <li><strong class="text-red-500">Uso do Uniforme:</strong> O uniforme é para ser usado APENAS em serviço, com ponto batido. Andar pela cidade uniformizado sem estar trabalhando é passível de punição.</li>
+                                    <li><strong class="text-red-500">Abuso de Poderes:</strong> Usar comandos como /h para benefício próprio ou de forma indevida é falta grave e resulta em punições severas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Página Remap -->
             <div id="remap" class="page hidden">
-                <h1 class="text-4xl font-bold mb-8 toxic-text reveal">Simulador de Remap</h1>
-                
+                 <h1 class="text-4xl font-bold mb-8 toxic-text reveal">Simulador de Remap</h1>
                 <div class="space-y-8">
                     <div class="premium-card p-6 rounded-2xl reveal">
                         <h2 class="text-2xl font-bold mb-4">Guia de Remap: Do Básico ao Pro</h2>
@@ -248,7 +321,7 @@
             
             <!-- Página Tabela -->
             <div id="tabela" class="page hidden">
-                <h1 class="text-4xl font-bold mb-8 toxic-text reveal">Tabelas de Preços</h1>
+                 <h1 class="text-4xl font-bold mb-8 toxic-text reveal">Tabelas de Preços</h1>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div class="premium-card p-4 rounded-2xl reveal">
                         <img src="https://i.imgur.com/rNCP1Rc.png" alt="Tabela de Preços 1" class="rounded-lg w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0A0A0A/EAEAEA?text=Imagem+Nao+Encontrada';">
@@ -310,6 +383,7 @@
             const bgCanvas = document.getElementById('background-canvas');
             const bgCtx = bgCanvas.getContext('2d');
             let particles = [];
+            let particleAnimationTime = 0;
 
             function setupCanvas(canvas) {
                 canvas.width = window.innerWidth;
@@ -325,13 +399,16 @@
                     this.size = Math.random() * 2 + 1;
                     this.baseX = x; this.baseY = y;
                     this.density = (Math.random() * 30) + 1;
-                    this.color = 'var(--toxic-green)';
                 }
                 draw() {
-                    pCtx.fillStyle = this.color;
+                    const glow = Math.sin(particleAnimationTime * 0.05 + this.y * 0.1) * 0.5 + 0.5;
+                    pCtx.fillStyle = `rgba(57, 255, 20, ${glow})`;
+                    pCtx.shadowColor = 'var(--toxic-green)';
+                    pCtx.shadowBlur = 5;
                     pCtx.beginPath();
                     pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     pCtx.closePath(); pCtx.fill();
+                    pCtx.shadowBlur = 0;
                 }
                 update() {
                     let dx = this.baseX - this.x;
@@ -348,7 +425,6 @@
                 img.src = 'https://i.imgur.com/z1rcCuH.png'; // LOGO ATUALIZADA
                 img.onload = () => {
                     if (img.width === 0 || preloaderCanvas.width === 0) {
-                        console.log("A imagem ou o canvas ainda não têm dimensões. Tentando novamente...");
                         setTimeout(initParticles, 100);
                         return;
                     }
@@ -383,6 +459,7 @@
             function animatePreloader() {
                 if (!preloader.classList.contains('loaded')) {
                     pCtx.clearRect(0, 0, preloaderCanvas.width, preloaderCanvas.height);
+                    particleAnimationTime++;
                     particles.forEach(p => { p.draw(); p.update(); });
                     requestAnimationFrame(animatePreloader);
                 }
@@ -429,6 +506,27 @@
                     document.getElementById(pageId).classList.remove('hidden');
                     navLinks.forEach(nav => nav.classList.remove('active'));
                     link.classList.add('active');
+                });
+            });
+            
+            // --- Lógica do Acordeão de Aulas ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('svg');
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        // Fecha todos os outros
+                        document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                        document.querySelectorAll('.accordion-header svg').forEach(i => i.style.transform = 'rotate(0deg)');
+                        
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.style.transform = 'rotate(180deg)';
+                    }
                 });
             });
 
@@ -529,27 +627,52 @@
                 const torque = parseFloat(document.getElementById('torque').value);
                 const aceleracao = parseFloat(document.getElementById('aceleracao').value);
                 const angulo = parseInt(document.getElementById('angulo').value);
+                const aderencia = parseFloat(document.getElementById('aderencia').value);
+                const frenagem = parseFloat(document.getElementById('frenagem').value);
                 const simCar = document.getElementById('sim-car');
                 const road = document.getElementById('car-road');
                 const simFeedback = document.getElementById('sim-feedback');
 
-                const speedFactor = (maxValues.torque - torque) * 2 + (aceleracao);
-                road.style.animationDuration = `${Math.max(0.5, 4 - speedFactor)}s`;
+                // Lógica de simulação otimizada
+                const powerScore = (torque / maxValues.torque * 0.4) + (aceleracao / maxValues.aceleracao * 0.6);
                 
-                let feedbackText = "Configuração balanceada.";
-                simCar.classList.remove('skidding');
+                const idealAngle = userStandardValues.angulo + 10;
+                const angleScore = 1 - Math.min(1, Math.abs(angulo - idealAngle) / 30);
+                
+                const idealAdherence = userStandardValues.aderencia + 0.3;
+                const adherenceScore = 1 - Math.min(1, Math.abs(aderencia - idealAdherence) / 2);
 
-                if (angulo > (userStandardValues.angulo + 20)) {
-                    feedbackText = "PERIGO: Risco de capotar em curvas!";
-                    simCar.classList.add('skidding');
-                } else if (angulo > (userStandardValues.angulo + 10)) {
-                    feedbackText = "Aviso: Estabilidade reduzida em alta velocidade.";
-                } else if (aceleracao >= maxValues.aceleracao && torque >= maxValues.torque) {
-                    feedbackText = "Performance de arrancada otimizada!";
-                } else if (aceleracao > (userStandardValues.aceleracao + maxValues.aceleracao) / 2) {
-                    feedbackText = "O carro está mais veloz!";
-                }
+                const brakeScore = frenagem / maxValues.frenagem;
+
+                const controlScore = (angleScore * 0.5) + (adherenceScore * 0.4) + (brakeScore * 0.1);
+
+                road.style.animationDuration = `${Math.max(0.2, 1.5 - powerScore * 1.3)}s`;
                 
+                const isUnstable = (controlScore < 0.65 && powerScore > 0.5) || (angulo > userStandardValues.angulo + 25 && powerScore > 0.7);
+                simCar.classList.toggle('skidding', isUnstable);
+
+                let feedbackText = "";
+                if (angulo > userStandardValues.angulo + 25 && powerScore > 0.7) {
+                    feedbackText = "PERIGO: Risco de capotar em alta velocidade!";
+                } else if (aderencia < userStandardValues.aderencia * 0.7) {
+                    feedbackText = "Carro 'sabão'! Sem aderência nenhuma.";
+                } else if (angulo < userStandardValues.angulo * 0.8) {
+                    feedbackText = "Direção dura, o carro quase não vira.";
+                } else if (frenagem < userStandardValues.frenagem * 0.7) {
+                    feedbackText = "Frenagem perigosa, distância muito longa!";
+                } else if (powerScore > 0.8 && controlScore < 0.7) {
+                    feedbackText = "Muita potência, pouco controle. Cuidado!";
+                } else if (powerScore > 0.9 && controlScore > 0.85) {
+                    feedbackText = "Performance de corrida otimizada!";
+                } else if (powerScore > 0.7) {
+                    feedbackText = "Boa combinação de potência e controle.";
+                } else if (powerScore < 0.4) {
+                    feedbackText = "Motor fraco, resposta lenta.";
+                } else if (controlScore > 0.9 && powerScore < 0.5) {
+                    feedbackText = "Extremamente estável, mas lento. Parece um tanque.";
+                } else {
+                    feedbackText = "Configuração balanceada.";
+                }
                 simFeedback.textContent = feedbackText;
             }
 
@@ -670,6 +793,24 @@
                 document.getElementById('total-price').textContent = formatCurrency(total);
                 document.getElementById('discount-info').textContent = isPartner ? 'Desconto de parceiro aplicado!' : '';
             }
+            
+            function resetCalculator() {
+                document.querySelectorAll('.service-item').forEach(item => {
+                    if (item.tagName === 'SELECT') {
+                        item.selectedIndex = 0;
+                    } else {
+                        item.checked = false;
+                    }
+                    item.disabled = false;
+                });
+                document.getElementById('mec-name').value = '';
+                document.getElementById('client-id').value = '';
+                document.getElementById('partner-name').value = '';
+                document.getElementById('partner-check').checked = false;
+                document.getElementById('partner-name').classList.add('hidden');
+                document.getElementById('summary-output').value = '';
+                calculateTotal();
+            }
 
             document.querySelectorAll('.service-item').forEach(item => item.addEventListener('change', handleServiceDependencies));
             document.getElementById('partner-check').addEventListener('change', calculateTotal);
@@ -729,7 +870,10 @@
                     document.execCommand('copy');
                     const feedback = document.getElementById('copy-feedback');
                     feedback.style.opacity = '1';
-                    setTimeout(() => { feedback.style.opacity = '0'; }, 2000);
+                    setTimeout(() => { 
+                        feedback.style.opacity = '0'; 
+                        resetCalculator();
+                    }, 2000);
                 } catch (err) { console.error('Falha ao copiar texto: ', err); }
             });
         });
